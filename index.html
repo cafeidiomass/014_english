@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Present Race</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="coverScreen" class="screen active full-image-screen">
+      <div class="image-page-card">
+        <img src="assets/cover.jpg" alt="Simple Present Race cover" class="full-art" />
+
+        <div class="screen-actions cover-actions">
+          <button id="howToPlayButton" class="secondary-btn">How to play</button>
+          <button id="goToChoiceButton" class="primary-btn">Play</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="howToPlayScreen" class="screen full-image-screen">
+      <div class="image-page-card">
+        <img src="assets/howToPlay.png" alt="How to play instructions" class="full-art" />
+
+        <div class="screen-actions">
+          <button id="backToCoverButton" class="secondary-btn">Back</button>
+          <button id="continueToChoiceButton" class="primary-btn">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="startScreen" class="screen">
+      <div class="start-card compact-start">
+        <div class="car-choice simple-choice">
+          <h2>Choose your car</h2>
+
+          <div class="choice-grid">
+            <label class="choice-card selected" id="chooseBlueCard">
+              <input type="radio" name="studentCar" value="blue" checked />
+              <img src="assets/7.png" alt="Blue car" />
+              <span>Blue</span>
+            </label>
+
+            <label class="choice-card" id="chooseRedCard">
+              <input type="radio" name="studentCar" value="red" />
+              <img src="assets/8.png" alt="Red car" />
+              <span>Red</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="startButton" class="primary-btn">Play</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <header class="topbar">
+        <div>
+          <h1>Simple Present Race</h1>
+          <p>Affirmative - Negative - Interrogative</p>
+        </div>
+
+        <div class="stats">
+          <span class="player-pill student active" id="studentStatus">
+            Student: <strong id="studentHouse">0</strong>/30 | <strong id="studentScore">0</strong> pts
+          </span>
+
+          <span class="player-pill teacher" id="teacherStatus">
+            Teacher: <strong id="teacherHouse">0</strong>/30 | <strong id="teacherScore">0</strong> pts
+          </span>
+        </div>
+      </header>
+
+      <div class="board-wrap">
+        <img src="assets/boardNoCars.png" alt="Game board" class="board" />
+
+        <img id="blueCar" class="player-car" src="assets/7.png" alt="Blue car" />
+        <img id="redCar" class="player-car" src="assets/8.png" alt="Red car" />
+
+        <section id="winModal" class="board-modal hidden" aria-hidden="true">
+          <div class="end-card">
+            <img id="endImage" src="assets/Victory.png" alt="Game result" class="end-art" />
+
+            <div class="end-panel">
+              <h2 id="winnerTitle">Victory!</h2>
+              <p id="winnerText">The player reached space 30.</p>
+              <button id="playAgainButton" class="primary-btn">Play again</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="controls">
+        <div class="dice-box">
+          <img id="diceImage" src="assets/1.png" alt="Die" />
+          <span id="diceText">Die: -</span>
+        </div>
+
+        <button id="rollButton" class="primary-btn">Roll die</button>
+        <button id="resetButton" class="secondary-btn">Restart</button>
+
+        <p id="message" class="message">Student's turn. Click "Roll die".</p>
+      </section>
+    </section>
+
+    <section id="questionModal" class="modal hidden" aria-hidden="true">
+      <div class="challenge-board">
+        <div class="challenge-content">
+          <div class="challenge-header">
+            <span id="questionType" class="badge">Challenge</span>
+            <span id="turnLabel" class="turn-label">Student</span>
+            <span id="timer" class="timer hidden">5</span>
+          </div>
+
+          <h2 id="questionTitle">Question</h2>
+
+          <p id="questionText"></p>
+
+          <p id="penaltyText" class="penalty-text"></p>
+
+          <div id="options" class="options"></div>
+
+          <p id="feedback" class="feedback"></p>
+        </div>
+
+        <button id="continueButton" class="primary-btn continue-outside hidden">
+          Continue
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
